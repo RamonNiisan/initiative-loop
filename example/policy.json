@@ -1,0 +1,13 @@
+{
+  "enabled": true,
+  "scope": "demo",
+  "projects": {"oficina": "Oficina"},
+  "idle_minutes": 30,
+  "review": true,
+  "dream": true,
+  "prepare": true,
+  "curiosity": true,
+  "portfolio": true,
+  "delivery": false,
+  "limit_per_day": 4
+}
