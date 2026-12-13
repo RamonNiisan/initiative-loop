@@ -1,5 +1,7 @@
 # Implantação por cliente
 
+Para entrevista, bases Markdown existentes, ações locais e timer, comece por [KIT.md](KIT.md). As instruções abaixo descrevem a alternativa clássica (`loop.py`), com outra fonte de dados e outro diretório. Não agende os dois para a mesma responsabilidade.
+
 Use diretório e usuário de sistema distintos por cliente. Antes de `init`, pode definir `INITIATIVE_HOME` como caminho absoluto ainda inexistente e `INITIATIVE_TZ` como fuso IANA. A política usa JSON e booleanos reais. Pare o agendamento antes de alterar a configuração.
 
 ## Base mínima ICM

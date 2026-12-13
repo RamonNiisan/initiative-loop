@@ -4,6 +4,22 @@ Um agente pode adiantar trabalho sem transformar toda conversa em tarefa? Este l
 
 **Exemplo:** uma oficina precisa de materiais. O agente pode preparar a conferência, mas não convidar pessoas. Se o organizador pausar a oficina depois da reflexão, a proposta desaparece antes do resumo. O exemplo é fictício.
 
+## Implantação guiada · Knowledge Starter + Integration Kit
+
+**Já usa Markdown?** Não reorganize sua pasta. O assistente pergunta quais notas pode ler, qual campo indica atividade e o que pode preparar. **Começando do zero?** Ele cria um projeto mínimo com instruções, mapas e Estado. Em qualquer caso, o agendamento é separado da entrevista.
+
+```sh
+export INITIATIVE_HOME="$HOME/.local/share/initiative-piloto"
+python3 kit.py setup
+python3 kit.py plan
+python3 kit.py tick
+python3 kit.py current
+```
+
+Escolha `nova`, um ID e objetivo fictícios, `nenhuma` agenda, `local`, `checklist` e confirme o plano. Sem IA, o resultado já é um arquivo privado em `$INITIATIVE_HOME/outbox`. Confira o que ainda vale com `current`. `python3 kit.py pause` interrompe a elegibilidade. [Manual do kit](KIT.md) · [Entrevista para agentes](skills/initiative-loop/SKILL.md).
+
+O assistente pode consultar agendas existentes com permissão e gerar unidades systemd. Não instala agendamentos silenciosamente. O modo guiado usa notas selecionadas; a demonstração clássica abaixo usa Compromissos e eventos. **Não misture os diretórios:** para testar o modo clássico depois do kit, execute `unset INITIATIVE_HOME` e use uma pasta `local` ainda inexistente.
+
 ## Experimente em Linux, Python 3.11+ e fuso IANA disponível
 
 Em uma pasta extraída, execute:
@@ -35,7 +51,7 @@ O adaptador de demonstração é determinístico e não usa IA. O primeiro ciclo
 - `loop.py`: motor de referência. `adapters/`: demonstração offline e ponte opcional Hermes. Outros agentes podem consumir e produzir o mesmo JSON via entrada e saída padrão.
 - `example/`: estrutura mínima ICM, com mapa estável e Estado mutável. Para usar outra base, escreva um adaptador que forneça somente compromissos confirmados e os sinais necessários.
 
-A implementação não captura chats automaticamente, não inclui credenciais, não executa propostas e não instala rotinas. Cada implantação define os conectores, a revisão privada, o destino e a prova de entrega. A pasta `local` não deve ser distribuída.
+O motor não captura chats nem transforma texto livre em comandos. O kit só executa ações locais predefinidas. Cada implantação define os conectores, a revisão privada, o destino e a prova de entrega. Nunca distribua o diretório de execução.
 
 ## Licença e créditos
 
