@@ -326,6 +326,8 @@ def run(command, params):
     if command == 'plan':
         show(dict(active=[x[0] for x in items],action=cfg['action'],engine=cfg['engine'],minutes=cfg['minutes']))
         return
+    if command == 'preview':
+        return show(loop.cycle(now(),snap=snapshot,command=['preview']))
     if command == 'timer':
         timer(cfg)
         return
@@ -362,7 +364,7 @@ def run(command, params):
 def main():
     os.umask(0o077)
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument('command',choices=['setup','agenda','plan','tick','current','status','pause','feedback','timer'])
+    parser.add_argument('command',choices=['setup','agenda','plan','tick','current','status','pause','feedback','timer','preview'])
     parser.add_argument('params',nargs='*')
     args = parser.parse_args()
     if args.command == 'setup':

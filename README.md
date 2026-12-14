@@ -1,5 +1,9 @@
 # Initiative Loop · iniciativa com memória e limites
 
+**Conversas opcionais, sem envio automático.** Após consentimento, defina `"outreach": true` no `policy.json` privado. `python3 kit.py preview` ou `python3 loop.py preview` indica uma candidata, não uma autorização. Só em ambiente privado. `initiative_gate.py` distribui chamadas ao longo do dia, exige pausa, revisão atual e validade de 12 h. Janela 09–21 h locais; teto de duas interrupções por dia com quatro horas de intervalo. Sem mínimo ou mensageiro embutido.
+
+Para integrar: sob trava, valide novamente pessoa, canal e fonte; produza uma pergunta segura separada do cartão. Use `reserve` e persista o estado antes do transporte. Atualize `status` com o recibo; não repita automaticamente uma entrega incerta. `feedback` recebe só respostas vinculadas e autenticadas. Silêncio não é voto. O integrador mantém recibos, pausa e revogação. A prévia não reserva nem envia. Testes: `python3 -m unittest test_initiative_gate`.
+
 Um agente pode adiantar trabalho sem transformar toda conversa em tarefa? Este laboratório separa observar, pensar, preparar, decidir se vale interromper e verificar o resultado. Funciona com uma pasta local. Não requer um segundo cérebro, fornecedor de IA ou canal de mensagens para a demonstração.
 
 **Exemplo:** uma oficina precisa de materiais. O agente pode preparar a conferência, mas não convidar pessoas. Se o organizador pausar a oficina depois da reflexão, a proposta desaparece antes do resumo. O exemplo é fictício.

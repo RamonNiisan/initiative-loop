@@ -7,6 +7,7 @@ import os
 from pathlib import Path
 import re
 import argparse
+from initiative_gate import budget, choose
 import subprocess
 import shlex
 import shutil
@@ -166,6 +167,8 @@ def cycle(now, snap=snapshot, think=infer, command=None):
     if 6<=now.hour<12:
         for card in cards:
             card['revalidado'] = day
+    if command and command[0]=='preview':
+        return choose(p,s,now,rev,last) if items else None
     if command and command[0]=='briefing':
         return briefing(s, now) if p.get('delivery') is True else []
     if command:
@@ -190,7 +193,7 @@ def cycle(now, snap=snapshot, think=infer, command=None):
         return finish('silêncio')
     if mode=='review' and s.get('dream')==rev:
         return finish('silêncio')
-    if s['calls']>=min(6,int(p['limit_per_day'])) or (mode=='review' and p.get('dream') is True and s.get('night')!=day and s['calls']>=int(p['limit_per_day'])-1):
+    if s['calls']>=budget(p,now) or (mode=='review' and p.get('dream') is True and s.get('night')!=day and s['calls']>=budget(p,now)-1):
         return finish('limite')
     allowed = ['correção','decisão','pendência']
     if p.get('prepare') is True:
@@ -229,7 +232,7 @@ def cycle(now, snap=snapshot, think=infer, command=None):
 def main():
     os.umask(0o077)
     cli=argparse.ArgumentParser()
-    cli.add_argument('action',choices=['init','run','status','feedback','briefing'])
+    cli.add_argument('action',choices=['init','run','status','feedback','briefing','preview'])
     cli.add_argument('params',nargs='*')
     args=cli.parse_args()
     if args.action=='init':
